@@ -4,7 +4,7 @@ import re
 from io import BytesIO
 from docx import Document
 from docx.shared import Pt, Cm
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_COLOR_INDEX
 from docx.enum.table import WD_ALIGN_VERTICAL
 from docx.enum.section import WD_ORIENT
 from docx.oxml.ns import qn
@@ -15,6 +15,9 @@ HEADER_FILL = "D9E1F2"
 
 # Cari logo di folder yang sama dengan file ini
 LOGO_PATH = os.path.join(os.path.dirname(__file__), "logo_nakamura.png")
+
+# Deteksi "Meaningful Learning:" (case-insensitive, toleran spasi)
+ML_PATTERN = re.compile(r"(meaningful\s+learning\s*:)", re.IGNORECASE)
 
 
 # =========================================================
@@ -33,6 +36,20 @@ def _shade_cell(cell, color_hex):
     shd.set(qn("w:fill"), color_hex)
     tcPr.append(shd)
 
+def _add_run(p, text, bold=False, size=12, highlight=False):
+    """Tambah run tunggal ke paragraph, dengan opsi highlight kuning."""
+    if not text:
+        return None
+    r = p.add_run(text)
+    r.bold = bold
+    r.font.name = "Arial"
+    r.font.size = Pt(size)
+    if highlight:
+        r.font.highlight_color = WD_COLOR_INDEX.YELLOW
+    if any(ord(c) > 0x3000 for c in text):
+        _set_cjk(r, size=size)
+    return r
+
 def _write_cell(cell, text, bold=False, align=WD_ALIGN_PARAGRAPH.LEFT, size=12):
     cell.text = ""
     text = str(text) if text is not None else ""
@@ -46,12 +63,18 @@ def _write_cell(cell, text, bold=False, align=WD_ALIGN_PARAGRAPH.LEFT, size=12):
         p.alignment = align
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(0)
-        r = p.add_run(line)
-        r.bold = bold
-        r.font.name = "Arial"
-        r.font.size = Pt(size)
-        if any(ord(c) > 0x3000 for c in line):
-            _set_cjk(r, size=size)
+
+        # Cari penanda "Meaningful Learning:" → highlight kuning dari titik itu
+        match = ML_PATTERN.search(line)
+        if match:
+            before = line[: match.start()]
+            ml_part = line[match.start():]
+            if before:
+                _add_run(p, before, bold=bold, size=size, highlight=False)
+            _add_run(p, ml_part, bold=bold, size=size, highlight=True)
+        else:
+            _add_run(p, line, bold=bold, size=size, highlight=False)
+
     cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
 
 def _bullets_from_list(items):
@@ -140,7 +163,7 @@ def export_docx(data, info, logo_path=None):
     r.bold = True
     r.font.name = "Arial"
     r.font.size = Pt(24)
-    
+
     # Terapkan lebar ke kedua sel agar proporsional (1:4.5)
     header_tbl.columns[0].width = Cm(4.5)
     header_tbl.columns[1].width = Cm(20.5)
@@ -217,22 +240,22 @@ def export_docx(data, info, logo_path=None):
         is_cp_row = ("learning outcomes" in label.lower()) or ("capaian pembelajaran" in label.lower())
         align = WD_ALIGN_PARAGRAPH.JUSTIFY if is_cp_row else WD_ALIGN_PARAGRAPH.LEFT
         _write_cell(t3.cell(i, 1), content, align=align)
-        
+
     # Kunci tabel agar pas 100% lebar halaman (TIDAK GESER KE KANAN)
     tblPr = t3._tbl.tblPr
     tblW = OxmlElement('w:tblW')
     tblW.set(qn('w:w'), '5000')
     tblW.set(qn('w:type'), 'pct')
     tblPr.append(tblW)
-    
+
     layout = OxmlElement('w:tblLayout')
     layout.set(qn('w:type'), 'fixed')
     tblPr.append(layout)
-    
-    # Terapkan rasio 1 : 3 (6.5 cm : 19.5 cm)
+
+    # Terapkan rasio 1 : 3 (6 cm : 19 cm)
     t3.columns[0].width = Cm(6)
     t3.columns[1].width = Cm(19)
-    
+
     for row in t3.rows:
         row.cells[0].width = Cm(6)
         row.cells[1].width = Cm(19)

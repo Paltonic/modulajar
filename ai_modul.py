@@ -55,6 +55,9 @@ KIRITSU_CLOSING = (
     "3. Chakuseki (着席) or dismissal: Students sit down / leave politely."
 )
 
+# Marker used to detect "Meaningful Learning" line inside activity (for DOCX highlight)
+MEANINGFUL_LEARNING_PREFIX = "Meaningful Learning:"
+
 # =========================================================
 # CP_GRAPH — populate with school data
 # key: (fase, kelas, subject) → list of CP strings
@@ -277,6 +280,10 @@ Use the CP above as the PRIMARY reference:
 3. Design ACTIVE, student-centred, inquiry-based activities (no passive lecturing).
 4. The "Tuning In" stage of EVERY meeting MUST begin with the Kiritsu Rei routine.
 5. The "assessment_reflection" field MUST end with the Kiritsu closing routine.
+6. EVERY stage's "activity" field MUST end with a "Meaningful Learning: " line
+   explaining how the activity connects to students' real-life contexts, prior
+   knowledge, or the enduring understanding (pembelajaran bermakna).
+   This line will be highlighted YELLOW in the exported DOCX.
 
 === SCHEMA (STRICT — follow exactly) ===
 {{
@@ -318,12 +325,12 @@ Use the CP above as the PRIMARY reference:
          "By the end of the lesson, students will be able to ... (LO 3)"
        ],
        "stages": [
-         {{"stage": "Tuning In",         "activity": "{kiritsu_opening}\\n4. Teacher shows a short video...\\n5. Students ask critical questions...", "values": "<ONE Nakamura dimension OR hyphen>"}},
-         {{"stage": "Finding Out",        "activity": "1. Students read ...\\n2. Students collect data ...\\n3. Students record observations ...", "values": "<ONE dimension OR hyphen>"}},
-         {{"stage": "Sorting Out",        "activity": "1. Students classify ...\\n2. Students discuss ...\\n3. Students draft ...", "values": "<ONE dimension OR hyphen>"}},
-         {{"stage": "Going Further",      "activity": "1. Students investigate ...\\n2. Students solve ...\\n3. Students extend ...", "values": "<ONE dimension OR hyphen>"}},
-         {{"stage": "Making Conclusions", "activity": "1. Students present ...\\n2. Students reflect ...\\n3. Students summarise ...", "values": "<ONE dimension OR hyphen>"}},
-         {{"stage": "Taking Actions",     "activity": "1. Students apply ...\\n2. Students share ...\\n3. Students commit ...", "values": "<ONE dimension OR hyphen>"}}
+         {{"stage": "Tuning In",         "activity": "{kiritsu_opening}\\n4. Teacher shows a short video...\\n5. Students ask critical questions...\\nMeaningful Learning: This connects to students' daily experience of using technology at home.", "values": "<ONE Nakamura dimension OR hyphen>"}},
+         {{"stage": "Finding Out",        "activity": "1. Students read ...\\n2. Students collect data ...\\n3. Students record observations ...\\nMeaningful Learning: Students recognise how data collection mirrors real research workflows.", "values": "<ONE dimension OR hyphen>"}},
+         {{"stage": "Sorting Out",        "activity": "1. Students classify ...\\n2. Students discuss ...\\n3. Students draft ...\\nMeaningful Learning: Classification helps students organise information in daily decisions.", "values": "<ONE dimension OR hyphen>"}},
+         {{"stage": "Going Further",      "activity": "1. Students investigate ...\\n2. Students solve ...\\n3. Students extend ...\\nMeaningful Learning: The investigation mirrors how professionals debug real systems.", "values": "<ONE dimension OR hyphen>"}},
+         {{"stage": "Making Conclusions", "activity": "1. Students present ...\\n2. Students reflect ...\\n3. Students summarise ...\\nMeaningful Learning: Presenting findings builds confidence for real-world communication.", "values": "<ONE dimension OR hyphen>"}},
+         {{"stage": "Taking Actions",     "activity": "1. Students apply ...\\n2. Students share ...\\n3. Students commit ...\\nMeaningful Learning: The commitment turns learning into an actionable habit at home.", "values": "<ONE dimension OR hyphen>"}}
        ]
      }}
   ],
@@ -336,7 +343,12 @@ Use the CP above as the PRIMARY reference:
 - "learning_outcomes" MUST be an EMPTY STRING "" — the app fills it from the CP list above.
 - Each meeting MUST have EXACTLY 3 learning objectives.
 - Each objective MUST map to at least one CP listed above.
-- "activity" fields MUST contain MULTIPLE numbered points (3-5), separated by "\\n".
+- "activity" fields MUST contain MULTIPLE numbered points (3-5), separated by
+  "\\n", followed by the unnumbered "Meaningful Learning: ..." line.
+- The "Meaningful Learning:" line MUST NOT be numbered (no "4.", "5.", etc.).
+- The "Meaningful Learning:" line MUST begin EXACTLY with "Meaningful Learning: "
+  followed by 1-2 sentences explaining how the activity connects to students'
+  real-life experiences, prior knowledge, or the enduring understanding.
 - The FIRST activity of "Tuning In" MUST be the Kiritsu opening routine.
 - The LAST part of "assessment_reflection" MUST include the Kiritsu closing routine.
 - "values" for each stage MUST be EXACTLY ONE dimension from:
