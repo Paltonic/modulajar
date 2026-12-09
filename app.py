@@ -129,7 +129,7 @@ subject = st.sidebar.selectbox(
 class_level = st.sidebar.selectbox(
     "Kelas (Untuk Kolom Tabel)",
     teacher_classes,
-    index=teacher_classes.index("S2") if teacher_choice == MANUAL_TEACHER else 0,
+    index=teacher_classes.index("J1") if teacher_classes is CLASS_LEVEL_OPTIONS else 0,
     key=f"in_class_{_tkey}",
 )
 
