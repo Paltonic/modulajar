@@ -18,6 +18,7 @@ from ai_modul import (
     _normalize, _parse_json,
     BLOOM_LEVELS, SUBJECTS, get_cp,
 )
+from teachers import TEACHERS, MANUAL_TEACHER
 from docx_io import export_docx
 from file_io import extract_text_from_file
 
@@ -101,26 +102,44 @@ if uploaded_doc:
 
 st.sidebar.divider()
 st.sidebar.title("🏫 2. Identitas Modul")
-teacher = st.sidebar.text_input("Nama Guru", value="Frederick Liko, S.Kom.", key="in_teacher")
+teacher_choice = st.sidebar.selectbox(
+    "Nama Guru",
+    sorted(TEACHERS) + [MANUAL_TEACHER],
+    key="in_teacher_sel",
+)
+if teacher_choice == MANUAL_TEACHER:
+    teacher = st.sidebar.text_input("Ketik Nama Guru", value="", key="in_teacher")
+    teacher_subjects, teacher_classes = SUBJECTS, CLASS_LEVEL_OPTIONS
+else:
+    teacher = teacher_choice
+    info = TEACHERS[teacher_choice]
+    teacher_subjects = [s for s in info.get("subjects", []) if s in SUBJECTS] or SUBJECTS
+    teacher_classes = [c for c in info.get("classes", []) if c in CLASS_LEVEL_OPTIONS] or CLASS_LEVEL_OPTIONS
+
+# Key bergantung pada guru, supaya pilihan mapel/kelas ter-reset tiap ganti guru.
+_tkey = re.sub(r"\W+", "_", teacher_choice)
 
 subject = st.sidebar.selectbox(
     "Mata Pelajaran",
-    SUBJECTS,
+    teacher_subjects,
     index=0,
-    key="in_subject_sel",
-)
-
-jenjang = st.sidebar.selectbox(
-    "Jenjang Pendidikan (Untuk Judul)",
-    ["TK", "SD", "SMP", "SMA", "SMK"],
-    index=3, key="in_jenjang",
+    key=f"in_subject_sel_{_tkey}",
 )
 
 class_level = st.sidebar.selectbox(
     "Kelas (Untuk Kolom Tabel)",
-    CLASS_LEVEL_OPTIONS,
-    index=CLASS_LEVEL_OPTIONS.index("S2"),
-    key="in_class",
+    teacher_classes,
+    index=teacher_classes.index("S2") if teacher_choice == MANUAL_TEACHER else 0,
+    key=f"in_class_{_tkey}",
+)
+
+JENJANG_OPTIONS = ["TK", "SD", "SMP", "SMA", "SMK"]
+_default_jenjang = {"K": "SD", "P": "SD", "J": "SMP", "S": "SMA"}.get(class_level[:1], "SMA")
+jenjang = st.sidebar.selectbox(
+    "Jenjang Pendidikan (Untuk Judul)",
+    JENJANG_OPTIONS,
+    index=JENJANG_OPTIONS.index(_default_jenjang),
+    key=f"in_jenjang_{class_level}",
 )
 phase = PHASE_MAP.get(class_level, "F")
 st.sidebar.text_input("Fase (otomatis dari Kelas)", value=phase, disabled=True, key="in_phase_display")

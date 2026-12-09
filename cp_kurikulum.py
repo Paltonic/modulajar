@@ -138,7 +138,125 @@ CP_BY_PHASE = {
         "relate the mechanisms of evolution to the emergence of diversity and the survival of organisms; apply the "
         "principles of growth and development; and analyse modern biotechnology processes. " + _SCIENCE_PROCESS_F
     ),
+    ("F", "Chemistry"): (
+        "At the end of Phase F, students are able to analyse the relationship between atomic structure and the "
+        "periodic table; compare types of chemical bonding and relate them to molecular shape and intermolecular forces "
+        "in predicting the physical properties of matter; relate the standard enthalpy changes of chemical reactions to "
+        "energy sources in their surroundings; analyse the factors that affect the rate of reaction; analyse chemical "
+        "equilibrium and its applications in daily life and industry; explain the electrical conductivity and "
+        "colligative properties of solutions; explain how electrochemical cells work and their applications; and "
+        "explain the structure, properties and roles of carbon compounds and macromolecules. " + _SCIENCE_PROCESS_F
+    ),
+    # ------------------------------------------------------------------ COMPUTER SCIENCE (INFORMATIKA)
+    ("D", "Computer Science"): (
+        "At the end of Phase D, students are able to apply computational thinking to everyday problems and to "
+        "computing problems, understand the concept of structured data sets in daily life and the concept of "
+        "spreadsheets, apply computational thinking to solve problems involving small, simply structured data sets, "
+        "and write sets of instructions in pseudocode using a limited vocabulary or set of symbols (Computational "
+        "Thinking); and understand how search engines work and use them, judge the quality of information and the "
+        "credibility of digital sources, recognise the digital press ecosystem and distinguish facts, opinions and "
+        "hoaxes, use word-processing, spreadsheet and presentation tools, describe the components, functions and "
+        "workings of a computer, understand wired and wireless local and internet connectivity, recognise types of "
+        "virtual public spaces, use digital technology to produce and distribute content, be mindful of their digital "
+        "footprint, show tolerance and empathy online and understand the impact of cyberbullying, create secure "
+        "passwords and protect devices from malware, separate private from public information to protect personal "
+        "data and digital identity, and practise mindfulness in the digital world (Digital Literacy)."
+    ),
+    ("E", "Computer Science"): (
+        "At the end of Phase E, students are able to understand standard data structures and algorithms, apply human "
+        "computation individually or in groups to obtain quality data, apply standard algorithms and data structures to "
+        "produce several solutions to a problem, write simple program designs in pseudocode close to a programming "
+        "language, understand the von Neumann computer model by simulating input–process–output, and understand the "
+        "role of the operating system (Computational Thinking); and use search engines with more search variables, "
+        "recognise the fact-checking ecosystem and distinguish facts from non-facts, use lateral reading to evaluate "
+        "digital information, use a wider range of document, spreadsheet and presentation tools, understand and apply "
+        "basic security configuration for wired and wireless local and internet connectivity, use digital media to "
+        "produce and share content and to participate and collaborate, respect intellectual property rights, recognise "
+        "professions in informatics, understand the digitalisation of Indonesian culture, filter negative online "
+        "content, manage passwords with a password manager, apply simple two-step authentication, and configure "
+        "privacy and security settings on platform accounts (Digital Literacy)."
+    ),
+    ("F", "Computer Science"): (
+        "At the end of Phase F, students are able to understand the process of developing programs or digital products, "
+        "write efficient, effective and optimal algorithms, analyse problems to produce several alternative solutions "
+        "using algorithmic strategies and justify the efficiency, strengths and limitations of each, choose and apply "
+        "the most efficient and optimal solution using more complex and abstract data structures, and recognise "
+        "computer network models, send data between devices and troubleshoot network problems (Computational "
+        "Thinking); use search engines for research, verify the accuracy of text, image and video content, use lateral "
+        "reading to evaluate complex digital information, design computer system requirements to suit user needs, "
+        "understand and configure advanced security for wired and wireless local and internet connectivity, create "
+        "digital content using varied tools and methods, understand Indonesian laws and regulations on digital issues "
+        "and the role of digital technology in democracy, manage passwords and apply various forms of two-step "
+        "authentication, and understand how marketplaces, digital banking and e-wallets work and their security "
+        "aspects (Digital Literacy); use open, trustworthy and legal data sources to process data for decision-making "
+        "and prediction effectively, efficiently and optimally, with or without a computer (Data Analysis); and "
+        "understand algorithmic strategies, write structured programs in algorithmic or other notation based on an "
+        "appropriate strategy, develop, maintain and refine standard algorithms into quality source code, and design "
+        "and implement programs that use complex data structures with available libraries or tools (Algorithms and "
+        "Programming)."
+    ),
+    # ------------------------------------------------------------------ JAPANESE
+    # CP SEKOLAH (bukan CP resmi pemerintah): pemerintah tidak menerbitkan CP Bahasa Jepang untuk Fase D/E.
+    # Disusun dari materi Minna no Nihongo Shokyu I (Bab 1-25) untuk Fase D dan Shokyu II (Bab 26-50) untuk Fase E.
+    ("D", "Japanese"): (
+        "At the end of Phase D, based on Minna no Nihongo Elementary I (Lessons 1–25), students are able to read and "
+        "write hiragana and katakana accurately, recognise and use basic kanji for numbers, dates, time and everyday "
+        "words, and use the vocabulary of daily life, school, family, hobbies, shopping, transport and food; understand "
+        "short, slowly spoken dialogues and announcements about familiar topics and respond appropriately with "
+        "greetings, classroom expressions and polite ます/です speech (Listening – Speaking); introduce themselves and "
+        "others, ask and give information about objects, places, time, prices and quantities using demonstratives "
+        "(これ/それ/あれ, ここ/そこ/あそこ), counters and particles (は, が, を, に, へ, で, と, も), describe existence and location "
+        "with あります/います, describe people and things with い- and な-adjectives, compare things (より, のほうが, "
+        "いちばん), express wishes (〜たい, ほしい), make invitations and suggestions (〜ませんか, 〜ましょう), talk about giving "
+        "and receiving (あげます, もらいます, くれます), make requests and give or ask permission and prohibition using the "
+        "て-form (〜てください, 〜てもいいです, 〜てはいけません), describe ongoing actions and states (〜ています), express "
+        "obligation and negative requests with the ない-form (〜なければなりません, 〜ないでください), talk about abilities, "
+        "hobbies and experiences with the dictionary and た-forms (〜ことができます, 〜たことがあります, 〜たり〜たり), use plain "
+        "style in casual conversation, report thoughts and speech (〜と思います, 〜と言いました), modify nouns with clauses, and "
+        "express time and conditions (〜とき, 〜と, 〜たら, 〜ても) (Speaking); read and understand short simple texts such as "
+        "notes, invitations, schedules, menus and diary entries written in kana with basic kanji (Reading); and write "
+        "short texts such as self-introductions, messages, simple letters and diary entries about daily activities and "
+        "experiences (Writing), while showing courtesy and respect for Japanese culture, manners and daily life."
+    ),
+    ("E", "Japanese"): (
+        "At the end of Phase E, based on Minna no Nihongo Elementary II (Lessons 26–50), students are able to understand "
+        "conversations and short spoken texts on everyday and social topics at natural, moderate speed and catch the "
+        "main idea and key details (Listening); explain situations, reasons and feelings with 〜んです and 〜し, express "
+        "ability with potential verbs, describe simultaneous and habitual actions (〜ながら, 〜ています), completed or "
+        "regretted actions (〜てしまいます), prepared and resulting states (〜ておきます, 〜てあります, intransitive and "
+        "transitive verb pairs), state intentions and plans (volitional form, 〜つもりです, 〜予定です), give conditions and "
+        "advice (〜ば, 〜なら), express appearance, conjecture and hearsay (〜そうです, 〜ようです, 〜はずです), describe purpose "
+        "and change (〜ために, 〜ように, 〜ようになります, 〜ことにします), try things out and describe degree (〜てみます, 〜すぎます, "
+        "〜やすい/にくい), express contrast and cause (〜のに, 〜ので), talk about timing (〜ところです, 〜たばかりです), ask "
+        "indirect questions (〜か, 〜かどうか), use passive and causative forms, make polite requests (〜ていただけませんか, "
+        "〜させていただけませんか), and use basic honorific and humble language (尊敬語, 謙譲語) appropriately in formal "
+        "situations (Speaking); read and understand longer simple texts such as letters, emails, notices, short "
+        "articles and stories written with kana and kanji from the textbook, and infer the writer's intention (Reading); "
+        "and write coherent texts such as emails, formal and informal letters, short reports, opinions and narratives "
+        "about personal experiences using appropriate speech style and connectors (Writing), while showing awareness of "
+        "Japanese social customs, politeness levels and cultural differences."
+    ),
+    # CP resmi Bahasa Jepang 2025 hanya ada untuk Fase F (setara JF Standard A2.1).
+    ("F", "Japanese"): (
+        "At the end of Phase F, at a level equivalent to JF Standard A2.1 (beginner), students are able to draw "
+        "conclusions from spoken or multimodal texts containing ideas and information in simple Japanese (Listening, "
+        "聞く); communicate ideas and information orally in simple Japanese (Speaking, 話す); draw conclusions from "
+        "texts containing ideas and information and relate them to other texts in simple Japanese (Reading, 読む); and "
+        "compose written or multimodal texts about simple ideas and information in Japanese (Writing, 書く)."
+    ),
     # ------------------------------------------------------------------ SOCIAL STUDIES (IPS) & SOCIAL SCIENCES
+    ("F", "History"): (
+        "At the end of Phase F, students are able to apply historical thinking, historical literacy, historical "
+        "research and historical awareness through inquiry to explain Western colonialism in Indonesia, regional "
+        "resistance against the colonisers, the Indonesian national movement, the Japanese occupation, the "
+        "Proclamation of Independence, the struggle to defend independence, the Sukarno and Suharto governments and "
+        "the Reform era, and evaluate the values in these events so that they can be connected to present-day life. "
+        "Through process skills, students think diachronically (chronologically) and synchronically, build historical "
+        "understanding, analyse and interpret history, conduct historical research, develop historical literacy, "
+        "analyse historical issues and make decisions, and reflect on the meaning of historical events, by observing, "
+        "asking questions, gathering sources (heuristics), analysing information through source criticism, drawing "
+        "conclusions, communicating their findings, and reflecting on and collaboratively planning follow-up projects."
+    ),
     ("D", "Social Studies"): (
         "At the end of Phase D, students are able to explain Indonesia's diverse geographical conditions, spatial "
         "connectivity in the use and conservation of natural resources, and the human activities that contribute to "

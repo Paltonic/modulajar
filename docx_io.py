@@ -16,11 +16,6 @@ HEADER_FILL = "D9E1F2"
 # Cari logo di folder yang sama dengan file ini
 LOGO_PATH = os.path.join(os.path.dirname(__file__), "logo_nakamura.png")
 
-<<<<<<< HEAD
-# Deteksi "Meaningful Learning:" (case-insensitive, toleran spasi)
-ML_PATTERN = re.compile(r"(meaningful\s+learning\s*:)", re.IGNORECASE)
-
-=======
 # ---------- Highlight tags for Meaningful / Joyful / Mindful ----------
 TAG_STARTERS = [
     ("Meaningful", WD_COLOR_INDEX.YELLOW),
@@ -34,7 +29,6 @@ ML_PATTERN = re.compile(r"(meaningful\s+learning\s*:)", re.IGNORECASE)
 # Regex: numbered list start ("1. ", "2) ", ...) — used for indentation
 NUMBERED_LINE = re.compile(r'^\s*\d+[\.\)]\s')
 
->>>>>>> f181974cb535a1b430c743ef8f203a3412289122
 
 # =========================================================
 # Low-level helpers
@@ -53,33 +47,21 @@ def _shade_cell(cell, color_hex):
     shd.set(qn("w:fill"), color_hex)
     tcPr.append(shd)
 
-<<<<<<< HEAD
-def _add_run(p, text, bold=False, size=12, highlight=False):
-    """Tambah run tunggal ke paragraph, dengan opsi highlight kuning."""
-=======
 
 def _add_run(p, text, bold=False, size=12, highlight=None):
     """Tambah run ke paragraph. `highlight` = None or WD_COLOR_INDEX value."""
->>>>>>> f181974cb535a1b430c743ef8f203a3412289122
     if not text:
         return None
     r = p.add_run(text)
     r.bold = bold
     r.font.name = "Arial"
     r.font.size = Pt(size)
-<<<<<<< HEAD
-    if highlight:
-        r.font.highlight_color = WD_COLOR_INDEX.YELLOW
-=======
     if highlight is not None:
         r.font.highlight_color = highlight
->>>>>>> f181974cb535a1b430c743ef8f203a3412289122
     if any(ord(c) > 0x3000 for c in text):
         _set_cjk(r, size=size)
     return r
 
-<<<<<<< HEAD
-=======
 
 def _detect_tag(line):
     """Return (color, position) where highlight should start, or (None, -1)."""
@@ -107,7 +89,6 @@ def _detect_tag(line):
     return (None, -1)
 
 
->>>>>>> f181974cb535a1b430c743ef8f203a3412289122
 def _write_cell(cell, text, bold=False, align=WD_ALIGN_PARAGRAPH.LEFT, size=12):
     """Write multi-line text into a cell."""
     cell.text = ""
@@ -123,18 +104,6 @@ def _write_cell(cell, text, bold=False, align=WD_ALIGN_PARAGRAPH.LEFT, size=12):
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(0)
 
-<<<<<<< HEAD
-        # Cari penanda "Meaningful Learning:" → highlight kuning dari titik itu
-        match = ML_PATTERN.search(line)
-        if match:
-            before = line[: match.start()]
-            ml_part = line[match.start():]
-            if before:
-                _add_run(p, before, bold=bold, size=size, highlight=False)
-            _add_run(p, ml_part, bold=bold, size=size, highlight=True)
-        else:
-            _add_run(p, line, bold=bold, size=size, highlight=False)
-=======
         # ---------- Indentasi nomor (hanging indent) ----------
         if NUMBERED_LINE.match(line):
             p.paragraph_format.left_indent = Cm(0.75)
@@ -148,7 +117,6 @@ def _write_cell(cell, text, bold=False, align=WD_ALIGN_PARAGRAPH.LEFT, size=12):
             _add_run(p, line[pos:], bold=bold, size=size, highlight=color)
         else:
             _add_run(p, line, bold=bold, size=size)
->>>>>>> f181974cb535a1b430c743ef8f203a3412289122
 
     cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
 
@@ -287,19 +255,8 @@ def export_docx(data, info, logo_path=None):
     # Kanan: judul (Lebar: 20.5 cm)
     title_cell = header_tbl.cell(0, 1)
     title_cell.width = Cm(20.5)
-<<<<<<< HEAD
-    p = title_cell.paragraphs[0]
-    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    r = p.add_run(title_text)
-    r.bold = True
-    r.font.name = "Arial"
-    r.font.size = Pt(24)
-
-    # Terapkan lebar ke kedua sel agar proporsional (1:4.5)
-=======
     _write_cell(title_cell, title_text, bold=True, size=24, align=WD_ALIGN_PARAGRAPH.LEFT)
 
->>>>>>> f181974cb535a1b430c743ef8f203a3412289122
     header_tbl.columns[0].width = Cm(4.5)
     header_tbl.columns[1].width = Cm(20.5)
     header_tbl.cell(0, 0).width = Cm(4.5)
@@ -393,14 +350,8 @@ def export_docx(data, info, logo_path=None):
         
         is_cp_row = ("learning outcomes" in label.lower()) or ("capaian pembelajaran" in label.lower())
         align = WD_ALIGN_PARAGRAPH.JUSTIFY if is_cp_row else WD_ALIGN_PARAGRAPH.LEFT
-<<<<<<< HEAD
-        _write_cell(t3.cell(i, 1), content, align=align)
-
-    # Kunci tabel agar pas 100% lebar halaman (TIDAK GESER KE KANAN)
-=======
         _write_cell(cell_content, content, align=align)
 
->>>>>>> f181974cb535a1b430c743ef8f203a3412289122
     tblPr = t3._tbl.tblPr
     tblW = OxmlElement('w:tblW')
     tblW.set(qn('w:w'), '5000')
@@ -411,10 +362,6 @@ def export_docx(data, info, logo_path=None):
     layout.set(qn('w:type'), 'fixed')
     tblPr.append(layout)
 
-<<<<<<< HEAD
-    # Terapkan rasio 1 : 3 (6 cm : 19 cm)
-=======
->>>>>>> f181974cb535a1b430c743ef8f203a3412289122
     t3.columns[0].width = Cm(6)
     t3.columns[1].width = Cm(19)
 
