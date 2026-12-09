@@ -2,6 +2,8 @@
 import json
 import re
 
+from cp_kurikulum import CP_SUBJECTS, expand_cp_by_phase
+
 # =========================================================
 # CONSTANTS
 # =========================================================
@@ -27,7 +29,8 @@ BLOOM_LEVELS = [
     "Menganalisis", "Mengevaluasi", "Mencipta",
 ]
 
-SUBJECTS = ["Health and Physical Education", "Computer Science", "Mathematics", "Japanese", "Sociology"]
+_BASE_SUBJECTS = ["Health and Physical Education", "Computer Science", "Mathematics", "Japanese", "Sociology"]
+SUBJECTS = _BASE_SUBJECTS + [s for s in CP_SUBJECTS if s not in _BASE_SUBJECTS]
 
 NAKAMURA_PROFILE = [
     "Keimanan dan Ketakwaan terhadap Tuhan Yang Maha Esa",
@@ -47,12 +50,7 @@ KIRITSU_CLOSING = (
     "3. Chakuseki (着席) or dismissal: Students sit down / leave politely."
 )
 
-<<<<<<< HEAD
-# Marker used to detect "Meaningful Learning" line inside activity (for DOCX highlight)
-MEANINGFUL_LEARNING_PREFIX = "Meaningful Learning:"
-=======
 REFLECTION_TAGS = ("Meaningful", "Joyful", "Mindful")
->>>>>>> f181974cb535a1b430c743ef8f203a3412289122
 
 # =========================================================
 # CP_GRAPH — populate with school data
@@ -83,6 +81,12 @@ CP_GRAPH = {
         "Students will be able to explain the foundational concepts, scope and societal implications of artificial intelligence and apply machine learning workflows—including problem framing, data preparation, feature engineering, model selection, training, evaluation and interpretation—by distinguishing and implementing supervised learning models for classification and regression tasks using appropriate algorithms such as logistic regression, decision trees, random forests, support vector machines, k-nearest neighbours and linear regression, and unsupervised learning models such as clustering and dimensionality reduction using k-means, hierarchical clustering and principal component analysis; they will build, train and evaluate deep learning models using neural networks, including feedforward networks, convolutional neural networks and recurrent networks where appropriate, applying techniques such as activation functions, loss functions, optimisers, regularisation, dropout and hyperparameter tuning, and will evaluate model performance using suitable metrics including accuracy, precision, recall, F1-score, confusion matrices, mean absolute error, mean squared error, R-squared and cross-validation; they will apply natural language processing models and techniques—including text preprocessing, tokenisation, stemming and lemmatisation, stop-word removal, bag-of-words and TF-IDF representations, word embeddings, sentiment analysis and basic sequence modelling—to process and analyse textual data; and they will interpret results, assess model limitations such as overfitting, bias and data leakage, consider ethical, legal and social implications including privacy, fairness and transparency, communicate findings through structured documentation and visualisations, and demonstrate systematic problem-solving, critical thinking and responsible practice in individual and collaborative projects.",
     ],
 }
+
+
+# CP Kurikulum 2025 (cp_kurikulum.py) — hanya mengisi kombinasi yang belum ada,
+# jadi CP yang ditulis manual di atas tetap dipakai.
+for _key, _cp in expand_cp_by_phase().items():
+    CP_GRAPH.setdefault(_key, _cp)
 
 
 def get_cp(phase, class_level, subject):
@@ -153,17 +157,6 @@ Term / Semester   : {term}
 {cp_block}
 
 === YOUR TASKS ===
-<<<<<<< HEAD
-1. Align all activities with the Cambridge curriculum and the reference document (if provided).
-2. INFER Prior Knowledge, Key Vocabulary, Guiding Questions and Learning Objectives from the topics AND the CP above.
-3. Design ACTIVE, student-centred, inquiry-based activities (no passive lecturing).
-4. The "Tuning In" stage of EVERY meeting MUST begin with the Kiritsu Rei routine.
-5. The "assessment_reflection" field MUST end with the Kiritsu closing routine.
-6. EVERY stage's "activity" field MUST end with a "Meaningful Learning: " line
-   explaining how the activity connects to students' real-life contexts, prior
-   knowledge, or the enduring understanding (pembelajaran bermakna).
-   This line will be highlighted YELLOW in the exported DOCX.
-=======
 1. Align all activities with the Cambridge curriculum and the reference document.
 2. INFER Prior Knowledge, Key Vocabulary, Guiding Questions and Learning Objectives.
 3. Design ACTIVE, student-centred, inquiry-based activities.
@@ -173,7 +166,6 @@ Term / Semester   : {term}
    - Prefix those chosen points DIRECTLY with [Meaningful], [Joyful], or [Mindful].
    - Do NOT create separate lines at the bottom. Integrate the tags into the actual activities.
    - You do not need to tag every single point, just pick the most relevant ones.
->>>>>>> f181974cb535a1b430c743ef8f203a3412289122
 
 === SCHEMA (STRICT — follow exactly) ===
 {{
@@ -193,15 +185,6 @@ Term / Semester   : {term}
        "day_date": "<exact copy of the Date given for this meeting>",
        "objectives": ["By the end...", "By the end...", "By the end..."],
        "stages": [
-<<<<<<< HEAD
-         {{"stage": "Tuning In",         "activity": "{kiritsu_opening}\\n4. Teacher shows a short video...\\n5. Students ask critical questions...\\nMeaningful Learning: This connects to students' daily experience of using technology at home.", "values": "<ONE Nakamura dimension OR hyphen>"}},
-         {{"stage": "Finding Out",        "activity": "1. Students read ...\\n2. Students collect data ...\\n3. Students record observations ...\\nMeaningful Learning: Students recognise how data collection mirrors real research workflows.", "values": "<ONE dimension OR hyphen>"}},
-         {{"stage": "Sorting Out",        "activity": "1. Students classify ...\\n2. Students discuss ...\\n3. Students draft ...\\nMeaningful Learning: Classification helps students organise information in daily decisions.", "values": "<ONE dimension OR hyphen>"}},
-         {{"stage": "Going Further",      "activity": "1. Students investigate ...\\n2. Students solve ...\\n3. Students extend ...\\nMeaningful Learning: The investigation mirrors how professionals debug real systems.", "values": "<ONE dimension OR hyphen>"}},
-         {{"stage": "Making Conclusions", "activity": "1. Students present ...\\n2. Students reflect ...\\n3. Students summarise ...\\nMeaningful Learning: Presenting findings builds confidence for real-world communication.", "values": "<ONE dimension OR hyphen>"}},
-         {{"stage": "Taking Actions",     "activity": "1. Students apply ...\\n2. Students share ...\\n3. Students commit ...\\nMeaningful Learning: The commitment turns learning into an actionable habit at home.", "values": "<ONE dimension OR hyphen>"}}
-       ]
-=======
          {{"stage": "Tuning In",         "activity": "{kiritsu_opening}\\n4. [Joyful] Teacher shows a short video...\\n5. [Mindful] Students ask critical questions...", "values": "<ONE dimension OR hyphen>"}},
          {{"stage": "Finding Out",        "activity": "1. [Meaningful] Students read the material...\\n2. [Joyful] Students work in groups...\\n3. Students collect data...", "values": "<ONE dimension OR hyphen>"}},
          {{"stage": "Sorting Out",        "activity": "1. [Mindful] Students classify the data...\\n2. Students discuss...\\n3. Students draft...", "values": "<ONE dimension OR hyphen>"}},
@@ -210,7 +193,6 @@ Term / Semester   : {term}
          {{"stage": "Taking Actions",     "activity": "1. [Meaningful] Students apply the concept to their daily life...\\n2. Students share...\\n3. Students commit...", "values": "<ONE dimension OR hyphen>"}}
        ],
        "assessment_reflection": "Formative: ... OR Reflection: [Questions] \\n\\nClosing routine:\\n{kiritsu_closing}"
->>>>>>> f181974cb535a1b430c743ef8f203a3412289122
      }}
   ]
 }}
@@ -220,20 +202,10 @@ Term / Semester   : {term}
 - British English spelling is MANDATORY.
 - "learning_outcomes" MUST be an EMPTY STRING "".
 - Each meeting MUST have EXACTLY 3 learning objectives.
-<<<<<<< HEAD
-- Each objective MUST map to at least one CP listed above.
-- "activity" fields MUST contain MULTIPLE numbered points (3-5), separated by
-  "\\n", followed by the unnumbered "Meaningful Learning: ..." line.
-- The "Meaningful Learning:" line MUST NOT be numbered (no "4.", "5.", etc.).
-- The "Meaningful Learning:" line MUST begin EXACTLY with "Meaningful Learning: "
-  followed by 1-2 sentences explaining how the activity connects to students'
-  real-life experiences, prior knowledge, or the enduring understanding.
-=======
 - Tag Integration: You MUST embed "[Meaningful]", "[Joyful]", or "[Mindful]" at the 
   START of selected activity numbers. 
   Example: "1. [Meaningful] Students compare two approaches..."
   Do NOT add unnumbered lines at the end of the activity text.
->>>>>>> f181974cb535a1b430c743ef8f203a3412289122
 - The FIRST activity of "Tuning In" MUST be the Kiritsu opening routine.
 - "values" MUST be EXACTLY ONE dimension from: {nakamura_list} OR "-"
 - The "meetings" array MUST contain EXACTLY {n_meetings} object(s).
