@@ -148,9 +148,21 @@ def _remove_table_borders(table):
     tblPr.append(borders)
 
 
+def _repeat_header_rows(table, n_rows=1):
+    """Tandai n baris pertama sebagai header yang berulang di tiap halaman,
+    dan cegah baris header terpotong di tengah."""
+    for row in table.rows[:n_rows]:
+        trPr = row._tr.get_or_add_trPr()
+        for tag in ("w:tblHeader", "w:cantSplit"):
+            el = OxmlElement(tag)
+            el.set(qn("w:val"), "true")
+            trPr.append(el)
+
+
 def _add_highlight_legend(doc):
-    """Legend kecil di atas tabel meeting — jelaskan arti tiap warna."""
-    doc.add_paragraph()
+    """Legend kecil di atas tabel meeting — jelaskan arti tiap warna.
+    Dimulai di halaman baru supaya legend + Meeting 1 satu halaman."""
+    doc.add_page_break()
 
     p = doc.add_paragraph()
     r = p.add_run("Highlight Legend — Planned Activities")
@@ -448,8 +460,13 @@ def export_docx(data, info, logo_path=None):
         "Taking Actions":     "Applying new knowledge in meaningful ways.",
     }
 
-    for m in data.get("meetings", []):
+    meetings_all = data.get("meetings", [])
+    for m_idx, m in enumerate(meetings_all):
         stages_dict = {s["stage"]: s for s in m.get("stages", [])}
+
+        # Meeting ke-2 dst. selalu mulai di halaman baru (tidak menggantung)
+        if m_idx > 0:
+            doc.add_page_break()
 
         table = doc.add_table(rows=9, cols=4)
         table.style = "Table Grid"
@@ -467,6 +484,8 @@ def export_docx(data, info, logo_path=None):
         for i, h in enumerate(headers):
             _write_cell(table.cell(0, i), h, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER)
             _shade_cell(table.cell(0, i), HEADER_FILL)
+        # Header + judul meeting diulang di halaman berikut jika tabel panjang
+        _repeat_header_rows(table, 2)
 
         cell_title = table.cell(1, 0).merge(table.cell(1, 3))
         meeting_title = f"Meeting {m['number']} ({m.get('day_date', 'TBD')})"
@@ -499,8 +518,6 @@ def export_docx(data, info, logo_path=None):
         
         ar_content = m.get("assessment_reflection") or data.get("assessment_reflection", "-")
         _write_cell(cell_assess, ar_content or "-")
-
-        doc.add_paragraph()
 
     # ---------- Signatures (DIPISAH KE HALAMAN BARU) ----------
     doc.add_page_break()  # <--- Perintah untuk pindah halaman
