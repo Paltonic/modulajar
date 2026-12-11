@@ -316,7 +316,12 @@ def export_docx(data, info, logo_path=None):
         for v in kv_items
     ) or "-"
 
-    cp_text = data.get("learning_outcomes") or "(Kosong — silakan copy Capaian Pembelajaran dari website pemerintah)"
+    cp_raw = data.get("learning_outcomes") or ""
+    # Hapus penomoran di awal tiap baris CP ("1. ", "2) ", dst.)
+    cp_text = "\n".join(
+        re.sub(r"^\s*\d+\s*[.)]\s*", "", line)
+        for line in cp_raw.split("\n")
+    ).strip() or "(Kosong — silakan copy Capaian Pembelajaran dari website pemerintah)"
 
     content_rows = [
         ("Learning Outcomes", cp_text),

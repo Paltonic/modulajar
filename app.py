@@ -286,7 +286,7 @@ with st.expander(
         st.session_state["cp_list"] = new_cp_list
         # Sinkronkan langsung ke Preview LO di bawah jika ada perubahan
         if "e_lo" in st.session_state:
-            st.session_state["e_lo"] = "\n".join(f"{i+1}. {cp}" for i, cp in enumerate(new_cp_list))
+            st.session_state["e_lo"] = "\n".join(new_cp_list)
 
     st.caption(f"ℹ️ {len(new_cp_list)} CP aktif.")
 
@@ -386,7 +386,7 @@ if st.session_state.get("prompt_ready"):
                     cp_list = st.session_state.get("cp_list", [])
                     if cp_list:
                         normalized["learning_outcomes"] = "\n".join(
-                            f"{i+1}. {cp}" for i, cp in enumerate(cp_list)
+                            cp for cp in cp_list
                         )
 
                     st.session_state["modul"] = normalized
